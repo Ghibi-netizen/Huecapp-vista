@@ -1,0 +1,291 @@
+:root {
+  --home-black: #000000;
+  --home-ink: #1E1E1E;
+  --home-green-deep: #156319;
+  --home-green-brand: #18761D;
+  --home-green-blob: #25982B;
+  --home-border: #B4B6B4;
+  --home-white: #FFFFFF;
+  --home-search-bg: #D9D9D9;
+}
+
+.home-screen {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--home-white);
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  padding: 1.25rem 1.25rem 2rem;
+}
+
+.home-top-blobs {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: 560px;
+  height: 220px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.home-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+/* Barra superior */
+.home-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.4rem;
+}
+
+.home-menu-btn,
+.home-bell-btn {
+  background: none;
+  border: none;
+  font-size: 1.85rem;
+  line-height: 1;
+  color: var(--home-ink);
+  cursor: pointer;
+  padding: 0.15rem 0.25rem;
+}
+
+.home-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.home-avatar-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--home-search-bg);
+  cursor: pointer;
+}
+
+/* Saludo */
+.home-greeting {
+  margin-top: 0.6rem;
+}
+
+.home-hello {
+  font-size: clamp(1.65rem, 5vw, 2rem);
+  font-weight: 900;
+  color: var(--home-ink);
+  line-height: 1.15;
+}
+
+.home-question {
+  margin-top: 0.2rem;
+  font-size: clamp(1.05rem, 3.5vw, 1.2rem);
+  font-weight: 800;
+  color: var(--home-ink);
+}
+
+/* Buscador */
+.home-search-box {
+  width: 100%;
+}
+
+.home-search-input {
+  width: 100%;
+  height: 52px;
+  background-color: var(--home-search-bg);
+  border: 1.5px solid var(--home-border);
+  border-radius: 999px;
+  padding: 0 1.4rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--home-ink);
+  outline: none;
+}
+
+.home-search-input::placeholder {
+  color: #736F6F;
+  text-align: center;
+}
+
+/* Secciones */
+.home-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.home-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.home-section-title {
+  font-size: clamp(1.18rem, 4vw, 1.38rem);
+  font-weight: 800;
+  color: var(--home-ink);
+}
+
+.home-see-all {
+  background: none;
+  border: none;
+  color: var(--home-green-deep);
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Categorías */
+.home-categories-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.4rem;
+  align-items: end;
+  padding: 0.65rem 0 0.35rem;
+}
+
+.home-category-btn {
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  cursor: pointer;
+  color: var(--home-ink);
+}
+
+.cat-img-slot {
+  display: block;
+  min-height: 22px;
+}
+
+.cat-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--home-ink);
+}
+
+/* Recuadro inferior de Huecas cercanas */
+.home-nearby-box {
+  width: 100%;
+  min-height: 175px;
+  background-color: var(--home-white);
+  border: 1.5px solid var(--home-border);
+  border-radius: 16px;
+  padding: 0.85rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.home-empty-note {
+  font-size: 0.86rem;
+  color: #555555;
+  text-align: center;
+  padding: 1.5rem 0.5rem;
+}
+
+.home-empty-note code {
+  background: #f3f4f6;
+  padding: 0.15rem 0.4rem;
+  border-radius: 6px;
+}
+
+.home-locales-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+}
+
+.home-local-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--home-border);
+  border-radius: 12px;
+  background-color: var(--home-white);
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+
+.home-local-card:hover {
+  border-color: var(--home-green-brand);
+  transform: translateY(-1px);
+}
+
+.home-local-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.home-local-info strong {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--home-ink);
+}
+
+.home-local-info span {
+  font-size: 0.8rem;
+  color: #555555;
+}
+
+.home-local-right {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.home-local-price {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--home-green-deep);
+}
+
+.home-local-fav {
+  font-size: 1.15rem;
+  color: var(--home-green-brand);
+}
+
+/* Adaptación a PC / Tablet */
+@media (min-width: 820px) {
+  .home-top-blobs {
+    max-width: 720px;
+    height: 240px;
+  }
+
+  .home-content {
+    max-width: 820px;
+    gap: 1.25rem;
+  }
+
+  .home-search-input::placeholder {
+    text-align: left;
+  }
+
+  .home-categories-row {
+    gap: 1rem;
+    padding: 0.9rem 0 0.5rem;
+  }
+
+  .cat-label {
+    font-size: 1.05rem;
+  }
+
+  .home-locales-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+  }
+}

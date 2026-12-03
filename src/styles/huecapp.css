@@ -1,0 +1,845 @@
+:root {
+  --green-brand: #1c7c2c;
+  --green-forest: #0e3b12;
+  --green-soft: rgba(34, 160, 58, 0.28);
+  --green-ring: rgba(46, 175, 72, 0.24);
+  --pill-gray: #d9d9d9;
+  --surface-gray: #f3f4f3;
+  --ink: #111827;
+  --muted: #6b7280;
+  --star: #f5b400;
+  --line: #e5e7eb;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #d9e0da;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.75rem;
+  color: var(--ink);
+}
+
+/* Base móvil primero (Mobile-First) */
+.app-shell {
+  width: 100%;
+  max-width: 440px;
+  min-height: 760px;
+  background: #ffffff;
+  border-radius: 26px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  position: relative;
+}
+
+.screen {
+  min-height: 760px;
+  padding: 1.35rem 1.25rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.screen.has-bottom-nav {
+  padding-bottom: 4.9rem;
+}
+
+/* Manchas orgánicas superiores estilo Figma */
+.decor-top-blobs::before {
+  content: "";
+  position: absolute;
+  top: -45px;
+  left: -30px;
+  right: -20px;
+  height: 225px;
+  background:
+    radial-gradient(circle at 18% 25%, rgba(28, 124, 44, 0.62) 0 85px, transparent 86px),
+    radial-gradient(circle at 78% 20%, rgba(46, 175, 72, 0.35) 0 95px, transparent 96px),
+    radial-gradient(circle at 48% 12%, rgba(28, 124, 44, 0.28) 0 110px, transparent 111px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Aros verdes inferiores estilo Figma */
+.decor-bottom-rings::after {
+  content: "";
+  position: absolute;
+  bottom: -75px;
+  right: -55px;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  border: 24px solid var(--green-ring);
+  box-shadow: -28px -18px 0 6px rgba(28, 124, 44, 0.14);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.screen > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Marca HUECAPP */
+.brand-lockup {
+  text-align: center;
+  margin-top: 2.6rem;
+}
+
+.brand-word {
+  font-size: 2.45rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.brand-word .green {
+  color: var(--green-brand);
+}
+
+.brand-word .dark {
+  color: var(--ink);
+}
+
+.brand-sub {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 0.2rem;
+}
+
+/* Bienvenida */
+.welcome-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+}
+
+.welcome-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-align: center;
+  max-width: 280px;
+  line-height: 1.25;
+}
+
+.hero-img-box {
+  width: 240px;
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-img-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.12));
+}
+
+.hero-fallback {
+  font-size: 3.5rem;
+}
+
+/* Botones y enlaces */
+.btn-forest {
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  border: none;
+  border-radius: 18px;
+  background: var(--green-forest);
+  color: #ffffff;
+  font-size: 1.02rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  box-shadow: 0 6px 16px rgba(14, 59, 18, 0.22);
+}
+
+.btn-forest:hover {
+  filter: brightness(1.06);
+}
+
+.btn-forest.small-btn {
+  padding: 0.68rem 1rem;
+  font-size: 0.9rem;
+  border-radius: 14px;
+}
+
+.btn-outline-pill {
+  padding: 0.68rem 1rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--green-forest);
+  background: #ffffff;
+  color: var(--green-forest);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.link-blue {
+  background: none;
+  border: none;
+  color: #1a4fd6;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+/* Login y Registro */
+.auth-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.5rem;
+}
+
+.auth-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  margin-top: 0.5rem;
+}
+
+.auth-subtitle {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.figma-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  width: 100%;
+}
+
+.pill-input,
+.pill-select {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  background: var(--pill-gray);
+  border-radius: 12px;
+  padding: 0.82rem 1rem;
+  border: none;
+  font-size: 0.92rem;
+  width: 100%;
+}
+
+.pill-input input {
+  border: none;
+  background: transparent;
+  width: 100%;
+  outline: none;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.forgot-green {
+  align-self: flex-end;
+  color: var(--green-brand);
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.or-line {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--muted);
+}
+
+.or-line span {
+  flex: 1;
+  height: 1px;
+  background: #cbd5e1;
+}
+
+.or-line i {
+  font-style: normal;
+  font-weight: 700;
+}
+
+.google-btn {
+  align-self: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  font-weight: 900;
+  font-size: 1.25rem;
+  color: #ea4335;
+  cursor: pointer;
+}
+
+.auth-bottom {
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+/* Inicio */
+.home-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.home-header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.icon-plain {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.avatar-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: #d1d5db;
+  cursor: pointer;
+}
+
+.home-greeting {
+  margin: 0.85rem 0 0.7rem;
+}
+
+.home-greeting h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.home-greeting p {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.search-pill-gray {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: #eeeeee;
+  border-radius: 999px;
+  padding: 0.68rem 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.search-pill-gray input {
+  border: none;
+  background: transparent;
+  width: 100%;
+  outline: none;
+  font-size: 0.92rem;
+}
+
+.sec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0.55rem 0;
+}
+
+.sec-row h3 {
+  font-size: 1.02rem;
+  font-weight: 800;
+}
+
+.see-all-green {
+  background: none;
+  border: none;
+  color: var(--green-brand);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.55rem;
+  margin-bottom: 0.65rem;
+}
+
+.cat-item {
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cat-box {
+  width: 100%;
+  max-width: 76px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--surface-gray);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+/* Tarjetas de Huecas */
+.cards-scroll {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  overflow-y: auto;
+  flex: 1;
+  align-content: start;
+}
+
+.hueca-card {
+  border: 1.5px dashed #93c5fd;
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  background: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+.hueca-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--green-brand);
+}
+
+.hueca-card h4 {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.hueca-card p {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+
+.hueca-card .price-tag {
+  font-weight: 800;
+  font-size: 0.92rem;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+/* Búsqueda y chips */
+.green-page-title {
+  color: var(--green-brand);
+  font-size: 1.28rem;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+
+.chips-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.filter-chip {
+  border: none;
+  border-radius: 999px;
+  padding: 0.42rem 0.78rem;
+  background: #e9f5ec;
+  color: var(--green-forest);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--green-brand);
+  color: #ffffff;
+}
+
+/* Mapa */
+.map-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.round-soft-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #e9f5ec;
+  color: var(--green-brand);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.map-canvas {
+  flex: 1;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #f2f8f3 0%, #dfefe3 100%);
+  border: 1px solid #d1e5d6;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  overflow-y: auto;
+}
+
+.map-hint {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.map-pin-btn {
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.map-floating-card {
+  margin-top: 0.75rem;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 0.95rem;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* Detalle y Reseña */
+.detail-top-bar,
+.sub-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.heart-btn {
+  background: none;
+  border: none;
+  font-size: 1.55rem;
+  cursor: pointer;
+  color: #dc2626;
+}
+
+.detail-header h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.rating-line {
+  font-size: 0.9rem;
+  margin: 0.25rem 0;
+}
+
+.detail-meta-list {
+  list-style: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0.6rem 0 1rem;
+}
+
+.tabs-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 0.85rem;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  padding: 0.65rem;
+  font-weight: 700;
+  color: var(--muted);
+  border-bottom: 2.5px solid transparent;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  color: var(--green-brand);
+  border-bottom-color: var(--green-brand);
+}
+
+.tab-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  gap: 0.85rem;
+}
+
+.menu-list,
+.reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  overflow-y: auto;
+  max-height: 340px;
+}
+
+.menu-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.review-item {
+  background: var(--surface-gray);
+  border-radius: 12px;
+  padding: 0.78rem;
+  font-size: 0.85rem;
+}
+
+.review-form-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  flex: 1;
+}
+
+.stars-picker {
+  display: flex;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.star-btn {
+  background: none;
+  border: none;
+  font-size: 2.1rem;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.star-btn.active {
+  color: var(--star);
+}
+
+.review-form-box textarea,
+.soft-field,
+.mini-card-form input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-gray);
+  padding: 0.75rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.photo-drop-box {
+  border: 1.5px dashed #9ca3af;
+  border-radius: 14px;
+  padding: 1.15rem;
+  text-align: center;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* Dueño y Dev */
+.owner-summary-card,
+.owner-stats-box,
+.owner-menu-links,
+.dev-info-card {
+  background: var(--surface-gray);
+  border-radius: 14px;
+  padding: 0.95rem;
+  margin-bottom: 0.85rem;
+}
+
+.owner-stats-box {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  text-align: center;
+}
+
+.v-sep {
+  width: 1px;
+  height: 36px;
+  background: #d1d5db;
+}
+
+.owner-row-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0.72rem 0.2rem;
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.mini-card-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.dev-code-ico {
+  text-align: center;
+  font-size: 2.3rem;
+  font-weight: 800;
+  margin: 0.75rem 0;
+}
+
+.dev-actions-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+/* Barra inferior */
+.bottom-nav {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  background: #ffffff;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  z-index: 5;
+}
+
+.bottom-nav.three-cols {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.nav-item {
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.nav-item.active {
+  color: var(--green-brand);
+}
+
+/* =========================================
+   ADAPTACIÓN A TABLET Y PC (>= 768px)
+   ========================================= */
+@media (min-width: 768px) {
+  body {
+    padding: 1.5rem;
+  }
+
+  .app-shell {
+    max-width: 960px;
+    min-height: 680px;
+    border-radius: 28px;
+  }
+
+  .screen {
+    min-height: 680px;
+    padding: 2rem 2.5rem;
+  }
+
+  .screen.has-bottom-nav {
+    padding-bottom: 5.2rem;
+  }
+
+  .brand-lockup {
+    margin-top: 1rem;
+  }
+
+  .auth-wrap .figma-form,
+  .review-form-box,
+  .dev-info-card,
+  .dev-actions-row {
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .categories-grid {
+    grid-template-columns: repeat(4, minmax(120px, 1fr));
+    gap: 1rem;
+  }
+
+  .cat-box {
+    max-width: 100%;
+    height: 68px;
+  }
+
+  .cards-scroll {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .menu-list,
+  .reviews-list {
+    max-height: 280px;
+  }
+
+  .bottom-nav {
+    max-width: 640px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 18px 18px 0 0;
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+  }
+}

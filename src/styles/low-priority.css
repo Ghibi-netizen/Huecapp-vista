@@ -1,0 +1,67 @@
+/* Accesibilidad: foco visible claro al navegar con teclado o tabulador */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2.5px solid #18761d;
+  outline-offset: 2px;
+}
+
+/* Área táctil mínima recomendada en botones y chips pequeños */
+.search-chip,
+.map-pin-chip,
+.menu-edit-btn,
+.menu-delete-btn,
+.detail-icon-btn,
+.detail-heart-btn,
+.reviews-icon-btn,
+.reviews-heart-btn {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Contraste legible en textos secundarios */
+.huecapp-toast.info {
+  background-color: #e6f1e8;
+  color: #0e3f10;
+  border-color: #18761d;
+}
+
+/* Pulido de escritorio (PC y pantallas amplias) */
+@media (min-width: 820px) {
+  .write-review-content,
+  .owner-new-local-form,
+  .menu-editor-form {
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .search-screen,
+  .map-screen,
+  .owner-screen,
+  .menu-screen,
+  .dev-screen {
+    padding-bottom: 6.2rem;
+  }
+
+  .huecapp-toast {
+    max-width: 540px;
+    top: 1.25rem;
+  }
+}
+
+/* Respetar preferencia de movimiento reducido del sistema */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

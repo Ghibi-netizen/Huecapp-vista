@@ -1,0 +1,200 @@
+:root {
+  --figma-black: #000000;
+  --figma-green-dark-brand: #18761D;
+  --figma-ink: #1E1E1E;
+  --figma-green-ring: #25982B;
+  --figma-white: #FFFFFF;
+  --figma-forest-btn: #0E3F10;
+  --figma-green-bright: #2FD037;
+  --figma-green-sage: #65A668;
+}
+
+.welcome-screen {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--figma-white);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1.5rem;
+}
+
+/* Formas decorativas fieles a Figma */
+.welcome-top-blobs {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: 540px;
+  height: 340px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.welcome-bottom-rings {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  max-width: 520px;
+  height: 360px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Contenedor adaptable (Móvil y PC) */
+.welcome-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  min-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  padding-top: 4.5rem;
+  padding-bottom: 1.5rem;
+  gap: 1.25rem;
+}
+
+/* Marca HUECAPP */
+.welcome-logo {
+  font-size: clamp(2.8rem, 8vw, 3.5rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.welcome-logo .logo-green {
+  color: var(--figma-green-dark-brand);
+}
+
+.welcome-logo .logo-dark {
+  color: var(--figma-ink);
+}
+
+.welcome-tagline {
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--figma-ink);
+}
+
+/* Subtítulo */
+.welcome-heading {
+  font-size: clamp(1.45rem, 4.5vw, 1.8rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--figma-ink);
+}
+
+/* Espacio reservado para la imagen */
+.welcome-image-slot {
+  width: 100%;
+  max-width: 280px;
+  min-height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.welcome-image-slot img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.image-placeholder-msg {
+  width: 100%;
+  min-height: 200px;
+  border: 2px dashed var(--figma-green-sage);
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.88);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  color: var(--figma-ink);
+}
+
+.image-placeholder-msg strong {
+  color: var(--figma-green-dark-brand);
+  font-size: 1.05rem;
+}
+
+.image-placeholder-msg span {
+  font-size: 0.85rem;
+  color: #374151;
+}
+
+.image-placeholder-msg code {
+  background: #eef6ef;
+  color: var(--figma-forest-btn);
+  padding: 0.25rem 0.6rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Botones */
+.welcome-actions {
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.btn-figma-primary {
+  width: 100%;
+  padding: 0.95rem 1.5rem;
+  border: none;
+  border-radius: 20px;
+  background-color: var(--figma-forest-btn);
+  color: var(--figma-white);
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.btn-figma-primary:hover {
+  opacity: 0.94;
+  transform: translateY(-1px);
+}
+
+.btn-figma-secondary {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid var(--figma-forest-btn);
+  color: var(--figma-forest-btn);
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Adaptación en escritorio (PC) */
+@media (min-width: 900px) {
+  .welcome-top-blobs {
+    max-width: 680px;
+    height: 380px;
+  }
+
+  .welcome-bottom-rings {
+    max-width: 640px;
+    height: 400px;
+  }
+
+  .welcome-content {
+    max-width: 520px;
+    padding-top: 3rem;
+  }
+}

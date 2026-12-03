@@ -1,0 +1,162 @@
+/* Barra de navegación unificada */
+.unified-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 68px;
+  background-color: #ffffff;
+  border-top: 1px solid #dfe7de;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  z-index: 40;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.unified-nav-btn {
+  background: none;
+  border: none;
+  min-height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #59645a;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.unified-nav-ico {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.unified-nav-btn.active {
+  color: #18761d;
+}
+
+@media (min-width: 820px) {
+  .unified-bottom-nav {
+    max-width: 640px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 18px 18px 0 0;
+    border-left: 1px solid #dfe7de;
+    border-right: 1px solid #dfe7de;
+  }
+}
+
+/* Ocultar barras inferiores viejas duplicadas para usar solo BottomNav */
+.search-bottom-nav,
+.map-bottom-nav,
+.owner-bottom-nav,
+.dev-bottom-nav {
+  display: none !important;
+}
+
+/* Asegurar espacio inferior en HomeScreen para que no tape tarjetas */
+.home-screen {
+  padding-bottom: 5.5rem !important;
+}
+
+/* Toast integrado (reemplaza alert()) */
+.huecapp-toast {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 2rem);
+  max-width: 440px;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  z-index: 60;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+  animation: toastSlideDown 0.2s ease;
+}
+
+.huecapp-toast.info {
+  background-color: #edf3ec;
+  color: #0e3f10;
+  border: 1.5px solid #65a668;
+}
+
+.huecapp-toast.success {
+  background-color: #0e3f10;
+  color: #ffffff;
+}
+
+.huecapp-toast.error {
+  background-color: #fef2f2;
+  color: #991b1b;
+  border: 1.5px solid #f87171;
+}
+
+.huecapp-toast-close {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 0.2rem;
+}
+
+@keyframes toastSlideDown {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* Limpieza visual de espacios de imagen sin textos técnicos expuestos */
+.result-img-slot,
+.map-card-img-slot,
+.plato-img-slot,
+.menu-plato-img-slot,
+.owner-hero-img-slot,
+.review-avatar-slot {
+  border-style: solid !important;
+  border-color: #dfe7de !important;
+  background: linear-gradient(135deg, #edf3ec 0%, #dfe7de 100%) !important;
+  position: relative;
+}
+
+.result-img-hint,
+.map-card-img-slot span,
+.plato-img-slot span,
+.menu-plato-img-slot span,
+.owner-hero-img-slot span,
+.avatar-placeholder-txt {
+  font-size: 0 !important;
+}
+
+.result-img-hint::after,
+.map-card-img-slot span::after,
+.owner-hero-img-slot span::after {
+  content: "🏪";
+  font-size: 1.65rem;
+}
+
+.plato-img-slot span::after,
+.menu-plato-img-slot span::after {
+  content: "🍽️";
+  font-size: 1.45rem;
+}
+
+.avatar-placeholder-txt::after {
+  content: "👤";
+  font-size: 1.35rem;
+}

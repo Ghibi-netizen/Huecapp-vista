@@ -1,0 +1,297 @@
+:root {
+  --menu-ink: #1E1E1E;
+  --menu-black: #000000;
+  --menu-divider: #DFE5DB;
+  --menu-danger: #C62828;
+  --menu-white: #FFFFFF;
+  --menu-brand-green: #18761D;
+  --menu-green-sage: #65A668;
+  --menu-forest: #0E3F10;
+  --menu-green-ring: #25982B;
+  --menu-green-bright: #2FD037;
+}
+
+.menu-screen {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--menu-white);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  padding: 1.25rem 1.2rem 2.2rem;
+}
+
+.menu-bottom-rings {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  max-width: 520px;
+  height: 340px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.menu-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+}
+
+/* Cabecera */
+.menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.35rem;
+}
+
+.menu-back-btn {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--menu-ink);
+  cursor: pointer;
+  padding: 0 0.35rem;
+}
+
+.menu-title {
+  font-size: clamp(1.45rem, 4.8vw, 1.8rem);
+  font-weight: 900;
+  color: var(--menu-ink);
+}
+
+.menu-spacer {
+  width: 28px;
+}
+
+/* Pestañas */
+.menu-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1.5px solid var(--menu-divider);
+}
+
+.menu-tab-btn {
+  background: none;
+  border: none;
+  padding: 0.7rem 0.5rem;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #59645A;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1.5px;
+  cursor: pointer;
+}
+
+.menu-tab-btn.active {
+  color: var(--menu-brand-green);
+  border-bottom-color: var(--menu-brand-green);
+}
+
+/* Formulario agregar / editar */
+.menu-editor-form {
+  background-color: #f5f6f3;
+  border: 1px solid var(--menu-divider);
+  border-radius: 16px;
+  padding: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.menu-editor-heading {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--menu-ink);
+}
+
+.menu-editor-form input {
+  width: 100%;
+  padding: 0.68rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--menu-divider);
+  background-color: var(--menu-white);
+  font-size: 0.92rem;
+  color: var(--menu-ink);
+}
+
+.menu-editor-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.menu-save-btn {
+  flex: 1;
+  background-color: var(--menu-forest);
+  color: var(--menu-white);
+  border: none;
+  border-radius: 12px;
+  padding: 0.65rem 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.menu-cancel-btn {
+  background-color: var(--menu-white);
+  color: var(--menu-ink);
+  border: 1px solid var(--menu-divider);
+  border-radius: 12px;
+  padding: 0.65rem 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Lista de platos */
+.menu-items-list {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.menu-item-row {
+  display: grid;
+  grid-template-columns: 74px 1fr auto;
+  gap: 0.85rem;
+  align-items: center;
+  padding: 1.05rem 0.25rem;
+  border-bottom: 1.5px solid var(--menu-divider);
+}
+
+.menu-plato-img-slot {
+  width: 74px;
+  height: 58px;
+  border-radius: 12px;
+  border: 1.5px dashed var(--menu-green-sage);
+  background-color: #f7faf7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #59645A;
+}
+
+.menu-plato-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.menu-plato-name {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--menu-ink);
+  line-height: 1.2;
+}
+
+.menu-plato-price {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--menu-ink);
+}
+
+.menu-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.menu-edit-btn,
+.menu-delete-btn {
+  background: none;
+  border: none;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.2rem;
+}
+
+.menu-edit-btn {
+  color: var(--menu-ink);
+}
+
+.menu-delete-btn {
+  color: var(--menu-danger);
+}
+
+.menu-promos-box {
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.menu-empty-msg {
+  text-align: center;
+  font-size: 0.92rem;
+  color: #59645A;
+  padding: 1.5rem 0.5rem;
+}
+
+/* Botón inferior + Agregar plato */
+.menu-footer-action {
+  margin-top: 0.5rem;
+}
+
+.menu-add-btn {
+  width: 100%;
+  height: 58px;
+  background-color: var(--menu-forest);
+  color: var(--menu-white);
+  border: none;
+  border-radius: 20px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.menu-add-btn:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+.menu-plus {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Adaptación a PC / Tablet */
+@media (min-width: 820px) {
+  .menu-bottom-rings {
+    max-width: 640px;
+    height: 380px;
+  }
+
+  .menu-content {
+    max-width: 780px;
+    gap: 1.25rem;
+  }
+
+  .menu-items-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem 1.75rem;
+  }
+
+  .menu-footer-action {
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+  }
+}
